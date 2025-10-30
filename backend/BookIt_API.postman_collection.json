@@ -1,0 +1,189 @@
+{
+  "info": {
+    "name": "BookIt API",
+    "description": "BookIt - Experiences & Slots Booking API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/health",
+          "host": ["{{base_url}}"],
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "Experiences",
+      "item": [
+        {
+          "name": "Get All Experiences",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/experiences",
+              "host": ["{{base_url}}"],
+              "path": ["api", "experiences"]
+            }
+          }
+        },
+        {
+          "name": "Get Experience by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/experiences/123e4567-e89b-12d3-a456-426614174000",
+              "host": ["{{base_url}}"],
+              "path": ["api", "experiences", "123e4567-e89b-12d3-a456-426614174000"]
+            }
+          }
+        },
+        {
+          "name": "Get Experience Slots",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/experiences/123e4567-e89b-12d3-a456-426614174000/slots?date=2025-11-10&status=available",
+              "host": ["{{base_url}}"],
+              "path": ["api", "experiences", "123e4567-e89b-12d3-a456-426614174000", "slots"],
+              "query": [
+                {
+                  "key": "date",
+                  "value": "2025-11-10"
+                },
+                {
+                  "key": "status",
+                  "value": "available"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bookings",
+      "item": [
+        {
+          "name": "Create Booking",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_name\": \"John Doe\",\n  \"user_contact\": \"john@example.com\",\n  \"experience_id\": \"123e4567-e89b-12d3-a456-426614174000\",\n  \"slot_id\": \"523e4567-e89b-12d3-a456-426614174100\",\n  \"promo_code\": \"SAVE20\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/bookings",
+              "host": ["{{base_url}}"],
+              "path": ["api", "bookings"]
+            }
+          }
+        },
+        {
+          "name": "Get Booking by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/bookings/b23e4567-e89b-12d3-a456-426614174601",
+              "host": ["{{base_url}}"],
+              "path": ["api", "bookings", "b23e4567-e89b-12d3-a456-426614174601"]
+            }
+          }
+        },
+        {
+          "name": "Get All Bookings",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/bookings?user_contact=john@example.com&status=confirmed",
+              "host": ["{{base_url}}"],
+              "path": ["api", "bookings"],
+              "query": [
+                {
+                  "key": "user_contact",
+                  "value": "john@example.com"
+                },
+                {
+                  "key": "status",
+                  "value": "confirmed"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Cancel Booking",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/bookings/b23e4567-e89b-12d3-a456-426614174601/cancel",
+              "host": ["{{base_url}}"],
+              "path": ["api", "bookings", "b23e4567-e89b-12d3-a456-426614174601", "cancel"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Promo Codes",
+      "item": [
+        {
+          "name": "Validate Promo Code",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"SAVE20\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/promos/validate",
+              "host": ["{{base_url}}"],
+              "path": ["api", "promos", "validate"]
+            }
+          }
+        },
+        {
+          "name": "Get All Promos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/promos",
+              "host": ["{{base_url}}"],
+              "path": ["api", "promos"]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000",
+      "type": "string"
+    }
+  ]
+}
